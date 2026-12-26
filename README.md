@@ -1,4 +1,4 @@
-<a href="https://fredasterehub.github.io/senior-game-dev/"><img src="https://fredasterehub.github.io/senior-game-dev/assets/cover.png" alt="Senior Game Dev — an open-source agent skill for building and shipping games" width="100%"></a>
+<a href="https://fredasterehub.github.io/senior-game-dev/"><img src="https://fredasterehub.github.io/senior-game-dev/assets/cover.png?v=2" alt="Senior Game Dev — an open-source agent skill for building and shipping games" width="100%"></a>
 
 <p align="center">
   <strong><a href="https://raw.githubusercontent.com/Fredasterehub/senior-game-dev/main/dist/senior-game-dev-claude.zip">Download ZIP</a></strong>
@@ -7,13 +7,19 @@
   &nbsp; · &nbsp; <a href="LICENSE">MIT License</a>
 </p>
 
-**Senior Game Dev** is a portable set of instructions for your AI agent. It helps solo creators and small teams take a game from a first playable idea through testing and release. You keep creative control.
+**Give your AI agent the judgment of a senior game developer.** Senior Game Dev is a free, open-source skill for solo creators and small teams. It gives your agent a way to challenge a plan, protect what makes the game yours, and help you finish it. You have the final say.
 
-> **“My hammer feels weak. It has to stay slow.”**
->
-> Keep the wind-up, reach, and recovery. Check when the hit registers, then line up the contact pose and sound. Try a stronger enemy reaction separately. Which change makes the blow feel heavier?
+## What makes it senior?
 
-That’s the idea. Protect the part that makes the game yours, then find the smallest playable test that can settle the question.
+A good collaborator knows when to question the first solution. Here’s what that looks like in practice.
+
+| You say | First instinct | A senior developer’s next move |
+| --- | --- | --- |
+| “Let’s add crafting.” | Build an inventory and recipes. | What decision should crafting create? Give the player one scrap of metal and a choice between repairing a tool and opening a shortcut. See if they hesitate. |
+| “Combat feels flat.” | Add effects and more attacks. | Keep the heavy hammer slow. Check whether the hit registers late or the enemy barely reacts. Change one thing at a time so you know what helped. |
+| “We have six weeks. Can we ship four rooms?” | Plan around 36 hours at six hours a week. | Approval takes the last week. That leaves 30 hours. At 6–8 hours per room plus 10–12 for packaging, four need 34–44 hours. Ship two, including the finale, or change the date. |
+
+[See how the same feature gets three different answers as a game takes shape →](https://fredasterehub.github.io/senior-game-dev/#judgment)
 
 ## Start with your game
 
@@ -23,7 +29,7 @@ That’s the idea. Protect the part that makes the game yours, then find the sma
 ```text
 Read senior-game-dev/SKILL.md and the relevant guides.
 Review my last playable build and project notes without changing files.
-What is the biggest risk to the player experience?
+What makes the game worth playing? Challenge one assumption that could cost us time.
 Give me one small test and tell me what result would change your mind.
 ```
 
