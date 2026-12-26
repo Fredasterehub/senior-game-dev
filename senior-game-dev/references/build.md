@@ -1,107 +1,39 @@
-# Building with AI agents
+# Make the change observable
 
-Contents: what the evidence says, change loop, architecture, tests, bugs, performance, combining models.
+## Establish a baseline
 
-## What the evidence says about agents making games
+Inspect relevant instructions, changed files, launch path, version and execution risks before running anything. Preserve saves, local work and unrelated failures. Reproduce the smallest failing path on a trusted build or an isolated copy. Record scene, inputs, frequency, build, target, seed and first wrong transition. If intermittent, instrument at the boundary. Rank causes by a cheap observation that could rule each out. A null guard or delay can hide lost ownership.
 
-Measured on AI agents, 2026. Exact scores age quickly; the *pattern* is what to use.
+For nontrivial work capture this contract internally. Show it only when useful.
 
-| Finding | Consequence |
-|---|---|
-| In 72 Godot gameplay-logic tasks, the best setup solved about 53 %, dropping from 62 % on single mechanics to 43 % at whole-project scope [1] | Small steps. One mechanic at a time. |
-| 74 % of failed scenarios there ran fine but broke a required behaviour; checking only the final state let many bad solutions pass [1] | Running is not working. Check behaviour *over time*. |
-| Timing, spatial and "stick to the decision made" rules were hardest (53-59 %); basic engine use was easiest (89 %) [1] | Distrust your timing, positions and state transitions most. |
-| Best agent scored 77/100 at following a design document, although nearly all its games (98.7 %) were in a state that could be run and checked. Larger documents averaged 51 against 71 for smaller ones, though larger also meant more scope [2] | Build from a short brief, not the whole design document. |
-| Rules passing on their own: 72 %. With everything they depend on also required: 23 % (one model) [2] | Test the chain, not just the piece. |
-| Feedback tied to each requirement beat self-review, 74 against 67 [2] | Review line by line against the request. |
-| Screenshot or video feedback helped most models, up to 41 -> 52 % [3] | Look at the game moving when you can. |
-| Agents were better at first playable versions than at finding defects, verifying at runtime and keeping features intact [4] | After each change, recheck what already worked. |
-
-[1] GameLogicBench, arXiv 2609.21562. [2] A2Z GameSpec-Bench, arXiv 2609.39564. [3] GameDevBench, arXiv 2602.11103. [4] GameXpert-Bench, arXiv 2608.21833.
-
-## Change loop
-
-**Before**
-- Read the code you'll touch and what calls it. Match its conventions.
-- Check the engine version and look up any API you're not certain of.
-- For anything beyond a tweak, write a brief of at most a page:
-
-```
-Player result:   what they can do or perceive now
-Rules:           numbered, with numbers and units
-Depends on:      systems and state it reads or changes
-Edge cases:      pause, death, scene change, two inputs at once, save/load
-Must not change: validated feel values, existing behaviour
-Done when:       observable checks, one per rule
+```text
+Player outcome  | starting situation and visible consequence
+Obligation      | given state + input or event -> expected response
+Boundary        | owner, units, clock, event order, forbidden behavior
+Dependencies    | what feeds this rule and what observes it downstream
+Preserve        | nearby behavior, authored data, approved tuning, save compatibility
+Check           | trigger + observable + counterexample + evidence status
 ```
 
-**During**
-- One mechanic or fix per change. Keep the game runnable at every step.
-- No unrequested features, refactors or dependencies. Mention them instead.
-- Put tunable numbers where the user can change them without code.
-- No silent placeholder. If something is faked, name it `TODO` and say so.
+Follow actual callers and bindings. Make the smallest coherent change across the necessary layers. A request with several linked requirements stays open until their combined path is checked or explicitly marked unverified. Keep one authority per state. Prefer existing conventions and engine primitives. Separate input intent, simulation and presentation where that creates a useful test seam. Expose tunables at the project's existing edit point. Avoid new dependencies, migrations, generated-file churn and speculative architecture. Identify any temporary substitute and its impact.
 
-**After**
-- Launch it. Read *all* errors and warnings.
-- Go through the brief rule by rule: evidence for each, or "not verified".
-- Watch behaviour over time: log state per tick, or capture frames at key moments.
-- Provoke it: spam the input, pause mid-action, die mid-action, reload, low frame rate.
-- Recheck neighbouring features.
-- Commit with a message that says what changed for the player.
-- Report: what changed, what you verified and how, what you couldn't, what to play.
+## Define time before writing a timer
 
-## Architecture
+- Choose a clock for the rule. Physics ticks for discrete simulation, audio playback time for rhythm, monotonic elapsed time for real deadlines, authoritative server time for shared results, UI time for menus. Specify how pause, slow motion, stalls, suspend and replay affect it.
+- State units on both sides of each API. Acceleration × seconds changes velocity. Velocity × seconds gives displacement. Some movement APIs integrate velocity internally. In Godot 4, `CharacterBody2D.velocity` is pixels per second for `move_and_slide()`. A discrete impulse or input edge is applied once. Do not integrate either again per render.
+- Write the interval and priority rules. Does activation count? Is the last tick included? Which event wins if hit, dodge and death coincide? Who consumes buffered input? What cancels it on focus loss, disconnect, restart or scene change?
+- At 60 Hz, a late press allowed through 100 ms **inclusive** after last support at tick 20 permits ticks 25 and 26, rejects 27, given tick-sampled timestamps and no pause. If authoring in milliseconds, define the rounding policy. For this rule compare `elapsed_ticks * 1000 <= 100 * hz`. Resolve fractional timestamps explicitly. Changing render rate must not create extra input edges.
 
-Fit the structure to this game's next few months, not to an imagined studio.
+## Test what a bad implementation would also appear to pass
 
-- **Prototype:** direct and disposable. **Production:** the principles below, introduced where change hurts.
-- Separate **rules** (what happens), **presentation** (what it looks like) and **input** (what was asked). Rules that run without graphics can be tested in seconds.
-- Each piece of state has one owner. Most "random" bugs are two writers.
-- Make states and transitions explicit once an actor has more than about three modes.
-- Content as data (weapons, enemies, levels), logic as code.
-- Game rules at a fixed time step; visuals interpolated. Multiply by delta time once, not zero times or twice.
-- One seeded random generator for gameplay, separate from cosmetic randomness.
-- Save data: version number from the first save, only what can't be rebuilt, write to a temporary file then swap, keep a backup.
-- Use what the engine provides before building your own. Add a plugin only if it is maintained, licensed and replaceable.
-- Text destined for players goes through a table from the start if translation is likely.
+1. For a fix, run the failing example before and after when safe. For a feature, define expected results independently of the implementation. Avoid weakening tests. If possible, use a counterexample or a temporary broken variant in a disposable copy to show the check fails for the intended reason.
+2. Check entry, **during**, exit, and consequences. Include absence of forbidden intermediate states, immediately adjacent boundaries, repeated input and at least one meaningful interruption. Preserve a neighboring behavior. Vary render rates at fixed simulation frequency when decoupling matters.
+3. Trace the chain through actual input, state, visible feedback and persistence as appropriate. A rule test alone leaves scene wiring open. Check exit status, logs, assertion totals and a positive completion marker, especially when the engine can log errors yet exit successfully.
+4. Inspect representative frames or clips if visual timing, occlusion or readability is at stake. Include the worst overlap and recovery. A still cannot establish motion. Recheck the exported build when platform integration matters.
+5. Review the final diff for accidental changes, test-only wiring, stale assets and omitted requirements. Report concrete evidence and remaining gaps. Use a short table for many obligations.
 
-## Tests
+**Worked counterexample.** A dash ends at x=8 with one stamina charge spent. A solid gate stands at x=9. A faulty step goes 7 → 11 → 8, trips a switch behind the gate and corrects itself. Destination and final stamina both pass. Trace contacts and trigger events through each swept segment, assert zero forbidden overlaps or switch events, one charge and control restored on the specified tick. Test a valid path through an open gate too. Sampling only endpoints can still miss a crossing inside a step.
 
-Automate what is objective; leave fun to people.
+## Collaborate without losing the integration
 
-| Worth automating | Not worth it early |
-|---|---|
-| Damage, economy, progression, loot rules | Exact pixel layouts |
-| State transitions, save then load gives the same state | Code still changing daily |
-| Level solvability, unreachable areas, missing references | Trivial accessors |
-| A bot that plays or presses random inputs without crashing | Anything whose test costs more than the bug |
-| Startup, main scene, one full loop (smoke test) | |
-
-A new test must be able to fail: break the rule once and see it go red. Never weaken a test to make it pass without telling the user.
-
-## Bugs
-
-1. **Reproduce.** Exact steps, version, frequency. If you can't, add logging and say so.
-2. **Observe** real values at the moment it goes wrong.
-3. **List causes** and look for evidence that would *rule out* each one.
-4. **Fix the cause**, not the symptom. A delay, a null check or a retry that hides it is a symptom fix; label it if you need it.
-5. **Prove** it with the original steps, then add a test if it can come back.
-
-Label statements as seen, deduced or guessed. Common suspects: order of initialisation, freed objects still referenced, frame-rate dependence, events connected twice, physics layers, state left over after a restart, editor and exported build behaving differently.
-
-## Performance
-
-- Write a target: frame rate, resolution, worst-case scene, weakest machine. 60 fps means 16.7 ms per frame for everything; 30 fps means 33.3 ms.
-- Measure an exported build on the weakest target, in the worst scene. The editor misleads.
-- Find out whether CPU, GPU or memory is the limit before changing anything. Look at spikes, not just the average: stutter is felt more than a steady lower rate.
-- Fix the largest cost, measure again, keep the numbers.
-- Usual culprits: allocations every frame, too many draw calls, overdraw and transparency, oversized textures, physics on everything, pathfinding for everyone at once, shader compilation at first use.
-
-## Combining models and agents
-
-- Give each agent `GAME.md`, the brief, and the files concerned. Not the whole conversation.
-- **Builder and reviewer should differ**, ideally from different model families. The reviewer receives the brief and the running result, and hunts for broken rules, regressions and false claims of completion. It doesn't redesign.
-- One writer per file or scene at a time. Scene and prefab files merge badly.
-- Visual taste belongs to the user, with a vision-capable model proposing.
-- Parallelise independent work (separate levels, tools, tests), never the core loop.
-- An engine-connected tool server (MCP) can change project files or run code. Commit first, keep it local, connect only servers you trust.
+For parallel work assign disjoint ownership, including scene resources, metadata and project settings. Agree on a shared contract, baseline and integration owner. A reviewer starts from the request, diff, raw results and runnable artifact when available. Have them produce a counterexample or a remaining gap. Re-run the integrated path after merging changes. If alone, reserve an independent adversarial pass. Never imply a second reviewer was used unless it happened.

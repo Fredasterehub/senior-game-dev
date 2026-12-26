@@ -1,128 +1,49 @@
-# Design
+# Find the decision that belongs to this game
 
-Contents: originality, core and prototype, feel, depth and balance, levels and teaching, story, look and sound, playtesting, genre traps.
+## Start with a specific moment
 
-## Originality
+Ask what the player notices, expects, risks, does and discovers. Follow the effect into the next choice. Also allow play about rhythm, expression, discovery, interpretation or simply presence. The constraint can live in sound, framing or ambiguity. Replacing a theme is a useful probe, never a veto on art-led games.
 
-A game is original when its central idea changes what the player *does*, not only what they see.
+For a pitch, return one playable moment, a reason it could fail, and the cheapest way to see it. For ideation, explore genuinely different verbs or relations, choose a favorite and explain what is lost. Search for adjacent works before making a novelty claim. Borrow principles and create original expression.
 
-- **Find the seed.** What does the creator keep coming back to: a verb, an image, a rule, a feeling? Everything grows from there.
-- **Follow consequences.** Ask "if this is true, what else must be true?" of movement, failure, progression, interface and sound. Three real consequences of one strange rule beat ten borrowed features.
-- **Swap test.** Replace the theme or the twist by a generic one. If nothing in the play changes, the idea is still decoration.
-- **Know the neighbours.** Search for the closest existing games before claiming novelty. Tell the user what those games solved, where they stopped, and what space is left. Resemblance isn't failure; ignorance of it is.
-- **Familiar everywhere else.** Spend the player's learning effort on the original part. Use conventions for menus, camera and basic controls.
-- **When you generate ideas,** throw away your first batch: it is the genre average. Give a few that differ in what the player does, not in wording, and say which one you would test.
-- Learn from other games' *solutions*, never lift their characters, names, art, text or distinctive look.
+**Worked example.** A courier can draw bridges with their own shadow. A longer bridge would extend reach. Try a movable lamp that requires the courier to leave the bridge to carry it. Now light placement changes both route and commitment. Try one gap, two lamp sockets and a return journey. Watch whether a player deliberately moves the lamp for the return. If they brute-force both sockets, separate unreadable shadows from a trivial choice before adding a resource meter. A game about calmly painting paths might actually benefit from the simpler bridge.
 
-## Core and prototype
+## Prototype the risky part faithfully
 
-Describe the core as moments: what the player sees, what they decide, what they do, what answers back, why they go again. Check three scales: the next 10 seconds, the next 5 minutes, the reason to return.
+1. Write a bet in one line. “If the wreck answers my sonar, I should hesitate before my next ping.” Include a rival cause such as confusion about controls.
+2. Preserve the channel carrying the bet. Use rough geometry for combat timing, carefully placed sound for dread, credible latency for shared actions, legible writing for a dialogue game. Fake unrelated systems and label the shortcuts.
+3. Build a complete beat. Give a starting cue, meaningful input, consequence, recovery or ending and a cheap reset. Include a counterexample where the usual answer stops working. A single room can suffice.
+4. Isolate the signature rule with a **playable** contrast. Keep the route, information and goal comparable. For the shadow bridge, let the courier move the lamp remotely in one version and watch for advance planning. Removing the only way across would measure a blocked route. If behavior or interpretation barely changes, check whether the player perceived it, could act on it, cared and could distinguish the outcome. Repair the first broken link before discarding the premise.
 
-A decision is interesting when several options are defensible, the player can read the situation, and the result differs. If one option always wins, it is a chore. If the result can't be predicted at all, it is noise.
+## Deliver a first playable
 
-**Prototype rules**
+When asked to make a game, produce a runnable slice in the requested environment. Default to a quick path to first meaningful input, a readable change in the world, a mistake the player can recover from or learn from, a payoff and an intentional ending or way to continue. For a sandbox, let the player make, inspect and revise something. For a one-way ending, provide a developer reset for testing without adding a player-facing score or loop.
 
-- One question per prototype. "Is it fun to steer by shouting?" and not "does the game work?"
-- Grey boxes and placeholder sound. If it needs art to be fun, find out now. Exception: when mood *is* the core (horror, contemplative games), prototype the mood.
-- Fake what isn't being tested.
-- Timebox it, days rather than weeks. Try two or three variants if the first is lukewarm.
-- Signs of life: testers replay unprompted, invent their own goals, talk about what they'll try next.
-- Lukewarm after honest variants means change the core. Content doesn't rescue a dull core.
+- Plan the first few seconds in actual player actions. Put the first piece of learning in the space. Reveal only controls that matter now. Test whether the second situation makes a different demand using the same rule.
+- Give the playfield priority. Spend the first detail budget on a signature silhouette, motion or sound tied to the central action. Remove mock menus, dead buttons and placeholder dashboards. Build feedback for a denied action as deliberately as a successful one.
+- Run from a clean start, then play a second time without reloading the application where relevant. Check for duplicated timers, handlers, stale physics, old UI focus, broken resize and accumulating audio. Give the shortest launch instruction and controls with the deliverable.
 
-## Feel
+## Diagnose feel without sanding away identity
 
-Diagnose in this order; most "it feels bad" reports are in the first three.
+Turn adjectives into competing explanations. Separate input capture, acceptance, commitment, contact, feedback, recovery and camera. Compare input time, simulation event, rendered frame and audible onset. A log of acceptance cannot measure end-to-end latency. Keep intended constraints fixed while varying one lever.
 
-1. **Response.** Time between input and first visible reaction. Check input sampling, physics timing, animation wind-up, display settings.
-2. **Control.** Acceleration, turning, air control, ability to interrupt an action.
-3. **Forgiveness.** The game honours what the player meant.
-4. **Camera.** Shows what is coming; never fights the player.
-5. **Impact.** Anticipation, contact, reaction, sound, recovery.
-6. **Polish.** Particles, shake, trails. Last, and always possible to reduce.
+| Complaint | Cheap discriminating test | What to keep |
+|---|---|---|
+| Heavy strike feels weak | Same startup, reach, damage and recovery. First align contact pose and sound to the hit. Then separately try a stronger victim reaction. Ask when the player believed contact happened. | Deliberate commitment, enemy readability and next-input timing |
+| Jump feels unfair | Plot press, last grounded tick, landing and consumption. Separate late departure presses from early landing presses. Compare one grace window at a time against the original. | Apex, crossing distance, no double consumption |
+| Drift feels random | Replay the same input with a fixed camera, then soften only the camera lag. Check wheel slip and visible heading independently. | Predictable steering, deliberate loss of grip |
+| Horror feels flat | Compare one passage with and without a recurring cue. Observe turns, pauses, route changes, then ask what was anticipated. | Silence and uncertainty, intelligible interaction |
 
-Starting values to tune by hand. They are places to begin, not standards:
+For an uncalibrated platformer, a small exploratory bracket such as 0, 3 and 6 simulation ticks at 60 Hz can reveal sensitivity. Treat these as experimental levels. Check actual level gaps and player skill before choosing. Record units, clock, build and who preferred the result.
 
-| Parameter | Try first |
-|---|---|
-| Late jump after leaving a ledge | 80-120 ms |
-| Early press remembered (input buffer) | 100-150 ms |
-| Falling gravity vs rising gravity | 1.5-2.5x |
-| Freeze on a hit | 30-80 ms light, 80-150 ms heavy |
-| Player hurtbox vs sprite | Slightly smaller |
-| Enemy warning before a hit | 300-600 ms, longer for the first encounter |
+## Compose the experience
 
-Method: expose values so they can be changed while the game runs, change one at a time, exaggerate until it is clearly too much, come back. Store times in seconds, not frames. Write the validated values in `GAME.md`.
+- **Space.** Sketch entry, sight line, first safe attempt, point of commitment, failure cost and return route. Try the intended path and a perverse one. Add pressure or combine known ideas once recognition is clear. Include relief. Preserve surprises when discovery is the point.
+- **Story.** Map each beat to a belief before, new information, player action or inaction and a consequence the player can recognize. For branching, track state carried through reconvergence, contradictory histories, skipped dialogue and reloaded checkpoints. Read lines aloud. Keep the creator's language and subtext.
+- **Art direction.** Compose one representative frame and one worst-case moving shot. Decide where the eye should go first and second. Use silhouette, value, negative space, material, scale and rhythm. Lock a repeatable rule and one intentional exception. Test the next ten assets against it. Show actual visual options when taste is the decision and tools allow.
+- **Sound.** Map action, threat, confirmation, space and silence. Check the busiest mix on the target device, simultaneous events, repeated sounds, ducking and a muted route for critical information. Distinguish an intentionally hidden cue from an inaccessible one.
+- **Interface.** Walk from first launch through play, pause, settings, return and quit with each intended input. Test focus recovery, readable prompts, remapping, hold alternatives, localization expansion, safe areas and necessary information without color or sound alone. Offer motion, flash and camera alternatives as relevant. Check settings persist after restart.
 
-## Depth and balance
+## Choose the next scale only if it serves the game
 
-- Prefer few elements that interact over many that sit side by side. Before adding one, list what it combines with. No combination, no addition.
-- Give each option a situation where it is best and one where it is wrong.
-- For an economy or progression, write sources, sinks and the intended time to each milestone, then simulate it in a script or sheet before building. Simulate a careful player, a careless one and one trying to break it.
-- Randomness before the decision (a dealt hand) creates planning. Randomness after it (a missed shot) creates drama and resentment. Choose deliberately.
-- Balance for interesting choices, not equal numbers. Fix dominant strategies first; leave amusing ones.
-- Difficulty: failure should be readable ("I know why I died") and restarting should be fast.
-- Don't design compulsion against the player's interest: hidden odds, artificial waiting, punishment for absence.
-
-## Levels and teaching
-
-- Each space has one job: teach, test, combine, surprise, rest or reward.
-- Teach by situation: safe first contact, then pressure, then combination, then a twist. Text is the last resort.
-- Block out in grey, play it, then decorate.
-- Vary intensity on purpose; constant peak reads as flat.
-- Check for dead ends: can the player get stuck, lose a needed item, or save in an unwinnable state?
-
-## Story
-
-- Start from what the player does. If story and action disagree, players believe the action.
-- Reveal through place, consequence and behaviour first, dialogue second, documents last.
-- Give each character a want and a way of speaking. Read lines aloud. Cut the line that explains the previous one.
-- Branches multiply cost. Prefer choices that change tone, relationships and later reactions over separate worlds.
-- AI drafts drift to smooth, generic prose. Use them for volume or options; the creator's voice decides.
-
-## Look and sound
-
-- **Readability before beauty.** In a paused frame, can a stranger point to the player, the danger, the goal? Try it in greyscale and at thumbnail size.
-- Choose a style whose *hundredth* asset is affordable, not only the first. Consistency beats fidelity.
-- Write a one-page style rule: palette, shapes, line, light, materials, motion, and what is forbidden. Judge every asset against it in the game, not alone.
-- Show the user pictures or mockups when asking about taste.
-- Sound is the cheapest upgrade to feel. Prototype with rough sounds early. Priorities: player action, danger, reward, ambience, music.
-- Interface: show what the next decision needs. Test at the real viewing distance and with the real controller.
-- Access from the start, since it is cheap now and expensive later: remapping, readable text size, subtitles, no information by colour alone, shake and flash reduction, difficulty or assist options that fit the design.
-
-## Playtesting
-
-The creator can't unknow the game. Neither you nor they can judge its first minutes.
-
-1. Choose one question.
-2. Recruit people who like this kind of game and haven't seen it. About five per round shows the big problems. Fresh people for each first-time test.
-3. Say: "Think aloud. I can't help you. We are testing the game, not you." Then stay silent. Every rescue is a finding.
-4. Record what they **do**: where they hesitate, die, smile, look away, stop. Note when they'd have quit.
-5. Then ask: "What was going on?" "What did you want to do that you couldn't?" "What would you tell a friend it is?" Avoid "did you like it?"
-6. Separate observation, cause and fix. Testers are reliable on *where* it hurts, less on the remedy.
-7. Change the few things that repeat, then test again.
-
-Friends are kind. Weigh what they do over what they say. Strongest signals: asking to continue, coming back unprompted, bringing someone else. Five players show problems, not percentages: don't report "80 % liked it".
-
-You can simulate a rules engine, hunt exploits or run a bot through a level. You can't be the playtester. Never present simulated players as evidence of fun.
-
-## Genre traps
-
-What tends to be discovered too late. Raise the relevant line early.
-
-| If the game has | Settle early |
-|---|---|
-| Real-time multiplayer | Network model, before gameplay code. Hardest thing to add later. Also: who is online on day 30? |
-| Procedural generation | Reproducible seeds, guarantee of solvability, and whether runs feel different or only look it |
-| Runs and permanent death | What carries over; whether losing still gives something |
-| Precision action | Feel and camera, before any level |
-| Deck or build crafting | Infinite combos, dead choices, automated simulation |
-| Survival or crafting | What the second session is for once needs are met |
-| Management or simulation | Making cause and effect visible |
-| Ability-gated exploration | A graph of locks and keys, checked for dead ends |
-| Heavy story | Word count x cost of writing, voice and translation |
-| Puzzles | Unintended solutions, and hints that don't spoil |
-| Rhythm | Audio latency calibration, music rights |
-| Physics as gameplay | Determinism, and different behaviour at different frame rates |
-| Open world | Cost per hour of content, streaming, reasons to walk |
-| Generative AI while playing | Cost per player, latency, moderation, offline behaviour, store disclosure |
-| Biofeedback, voice, camera or motion input | False positives, noisy rooms, privacy, a fallback control |
+What changes after the first action, a complete encounter, and a longer session or ending? For replayable games look for a new plan, second-order consequence or changed relationship. For a finite piece look for recognition, emotional residue or changed interpretation. If removing a feature preserves all of this, it is a strong cut candidate.

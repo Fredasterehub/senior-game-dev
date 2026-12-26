@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucioles</title>
+<!-- GAME.md · 25 décembre 2026
+But : guider deux lucioles en miroir, puis exploiter le blocage d’une seule.
+Essai : si les bords suffisent à gagner la seconde salle, revoir ses murs.
+Vérifié dans Node avec DOM simulé : pas, deux nids simultanés, R en transition et nouvelle partie.
+Recherche exhaustive : 13 puis 144 états accessibles, tous gagnables. Salle 2 impossible sans mur intérieur.
+À observer : un joueur découvre-t-il le décalage sans consulter la solution ?
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:#faf5e3;background:radial-gradient(ellipse at 50% 85%,#154347,transparent 75%),#091529;font:16px system-ui,sans-serif;text-align:center;display:grid;place-items:center}
+body:before,.woods{content:"";position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}
+body:before{background:radial-gradient(1.4px 1.4px at 36px 42px,#f9eabb8c,transparent) 0 0/93px 137px,radial-gradient(2px 2px at 45px 72px,#86e7de79,transparent) 0 0/171px 113px}
+main{padding:16px 0;--size:min(94vw,560px,calc((100svh - 308px)*1.4));width:max(min(94vw,344px),var(--size))}
+h1,h2{font:normal clamp(40px,7svh,62px)/1 Georgia,serif;margin:0;letter-spacing:.02em}
+h1:before,h1:after{content:"✦";color:#ffd673;font:23px serif;vertical-align:middle;margin:0 .8em}
+p{margin:.6em auto;line-height:1.45;color:#c6d9de;font-size:clamp(14px,3.6vw,16px)}
+b{color:#ffda7b}strong{color:#72eee8}
+header{display:flex;align-items:center;justify-content:space-between;margin:16px auto 8px;font-weight:700;color:#d9e7ec;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+button{color:#f8f6e8;border:1px solid #639193;background:#183e4b;border-radius:14px;font:600 15px system-ui;cursor:pointer;touch-action:manipulation;min-height:44px;box-shadow:0 3px 0 #061825;user-select:none}
+button:is(:hover,:focus-visible){background:#27576a}button:focus-visible{outline:3px solid #ffdb87}
+button:active,.down{transform:translateY(2px);background:#356276;box-shadow:none}
+#reset{background:none;border:0;box-shadow:none;font-size:14px;color:#c4dada;padding:0 3px 0 12px}
+#reset:hover{color:white}
+kbd{border:1px solid #659498;border-radius:5px;padding:2px 6px;font:12px system-ui;margin-left:5px}
+#board{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));aspect-ratio:7/5;background:#081a2b;outline:1px solid #457478;box-shadow:0 12px 26px #0312265e,0 0 0 6px #0d2b37;border-radius:12px;overflow:hidden}
+.cell{display:grid;place-items:center;background:radial-gradient(#305065 2%,transparent 3%),#173547;border:1.5px solid #0d293b;border-radius:8px}
+.wall{background:linear-gradient(145deg,#4a7580,#365868);box-shadow:inset 0 -6px #233e50,inset 0 2px #6e95a0;position:relative}
+.wall:after{content:"";width:32%;aspect-ratio:1;transform:rotate(45deg);border:1px solid #88c6b247;background:#2b495753}
+.sun{color:#ffcf56}.moon{color:#56efe2}
+.nest{width:86%;aspect-ratio:1;opacity:.95}
+.fly{position:absolute;width:calc(100% / 7);height:20%;left:0;top:0;transition:transform .15s ease-out}
+.fly svg{width:100%;height:100%;filter:drop-shadow(0 0 7px currentColor)}
+.fly.home{background:radial-gradient(currentColor,transparent 68%)}
+.fly.home svg{scale:.74;filter:none}
+#message{min-height:1.45em;margin:14px 0 10px;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,clamp(58px,9svh,74px));gap:7px;justify-content:center}
+nav button{font-size:26px;height:clamp(44px,6.5svh,55px);padding:0}
+nav button:first-child{grid-column:2}
+nav button:nth-child(2){grid-column:1}
+#finish{position:absolute;inset:0;background:#081b2bf0;align-content:center}
+h2{font-size:clamp(28px,6vw,44px)}
+#again{background:#ffd674;border:0;color:#142d3e;padding:0 24px}
+@media(max-height:730px){main{padding:6px 0;--size:min(94vw,calc((100svh - 269px)*1.4))}header{margin-top:0}p{margin:4px 0}#message{margin:10px 0 5px}h1{font-size:37px}}
+@media(prefers-reduced-motion:reduce){.fly{transition:none}}
+</style>
+<svg class="woods" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<path id="tree" d="M-3 0v-24l-40 3 27-39-16 4 21-37-12 4L0-141l23 52-12-4 21 37-16-4 27 39-40-3V0"/>
+<g id="side">
+ <path d="M0 345 133 493l77-38 192 188 130 31v86H0" fill="#12303e"/>
+ <g fill="#0d2635"><use href="#tree" transform="translate(116 618) scale(1.4)"/><use href="#tree" transform="translate(211 653) scale(1.2)"/><use href="#tree" transform="translate(292 678) scale(.9)"/>
+ <path d="M0 535 269 634l263 65v61H0"/></g>
+ <g fill="#071a28"><use href="#tree" transform="translate(17 726) scale(2.6)"/><use href="#tree" transform="translate(115 739) scale(1.4)"/><path d="M0 664 212 715l320 41v4H0"/></g>
+</g>
+</defs><use href="#side"/><use href="#side" transform="translate(1000 0) scale(-1 1)"/>
+</svg>
+<main>
+<h1>Lucioles</h1>
+<p>Rejoins les deux nids en même temps.<br><b>La dorée</b> suit tes flèches. <strong>La bleue</strong> fait l’inverse.</p>
+<header><span id="room"></span><button id="reset">↻ Recommencer <kbd>R</kbd></button></header>
+<div id="board" aria-label="Grille de sept colonnes et cinq rangées"></div>
+<p id="message" role="status"></p>
+<nav aria-label="Déplacer la luciole dorée">
+<button aria-label="Haut">↑</button><button aria-label="Gauche">←</button><button aria-label="Bas">↓</button><button aria-label="Droite">→</button>
+</nav>
+</main>
+<script>
+const levels=[
+ ["...#..b",".#A#.#.","...#...",".#.#B#.","a..#..."],
+ ["...#..b",".A.#.##","#..#.#.",".#.#B..","a..#..."]
+];
+const board=document.querySelector('#board'),msg=document.querySelector('#message');
+const steps={ArrowUp:-7,ArrowLeft:-1,ArrowDown:7,ArrowRight:1};
+const buttons=[...document.querySelectorAll('nav button')];
+let level=0, map, positions, flies, timer, finished;
+function next(p,d){
+ const q=p+d;
+ return !map[q]||map[q]==='#'||Math.abs(p%7-q%7)>1?p:q;
+}
+function nest(a){
+ const ring=a?'<circle cx="40" cy="40" r="29"/>':'<path d="M40 6 74 40 40 74 6 40Z"/>';
+ return `<svg viewBox="0 0 80 80" class="nest ${a?'sun':'moon'}" fill="none" stroke="currentColor" stroke-width="2.5">${ring}
+ <g opacity=".7" transform="translate(40 40) scale(.77) translate(-40 -40)" stroke-dasharray="4 5">${ring}</g>
+ <path d="M40 29Q41 39 51 40Q41 41 40 51Q39 41 29 40Q39 39 40 29" fill="currentColor" stroke="none"/></svg>`;
+}
+function bug(a){
+ return `<div class="fly ${a?'sun':'moon'}"><svg viewBox="0 0 80 80">
+ <path d="M36 22Q35 14 29 13M44 22Q45 14 51 13" stroke="currentColor" fill="none" stroke-width="2"/>
+ <g fill="#cff5ee" stroke="#fff" stroke-width="1.5">
+ <path d="M37 37C15 8 2 30 14 40Q24 48 37 37M43 37C65 8 78 30 66 40Q56 48 43 37"/></g>
+ <circle cx="40" cy="29" r="10" fill="#0e2536" stroke="currentColor" stroke-width="2"/>
+ <circle cx="36" cy="28" r="1.8" fill="white"/><circle cx="44" cy="28" r="1.8" fill="white"/>
+ <g fill="currentColor" stroke="#fffbd8" stroke-width="2">${a?'<circle cx="40" cy="49" r="13"/>':'<path d="M40 34 55 49 40 64 25 49Z"/>'}</g>
+ <path d="M33 47H47" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>`;
+}
+function draw(){
+ flies.forEach((el,i)=>{
+  const p=positions[i];
+  el.style.transform=`translate(${p%7*100}%,${Math.floor(p/7)*100}%)`;
+  el.classList.toggle('home',map[p]==='AB'[i]);
+ });
+}
+function start(n){
+ clearTimeout(timer);
+ level=n; finished=false;
+ map=levels[n].join('');
+ positions=['a','b'].map(ch=>map.indexOf(ch));
+ document.querySelector('#room').textContent=`Salle ${n+1} / 2`;
+ board.innerHTML=[...map].map(c=>`<div class="cell ${c==='#'?'wall':''}">${'AB'.includes(c)?nest(c==='A'):''}</div>`).join('')+bug(true)+bug(false);
+ flies=[...board.querySelectorAll('.fly')];
+ draw();
+ msg.textContent=n?'Utilise un mur pour décaler les lucioles.':'Un mur peut en arrêter une sans bloquer l’autre.';
+ buttons.forEach(b=>b.disabled=false);
+}
+function move(d){
+ if(finished)return;
+ const p=positions;
+ positions=[next(p[0],d),next(p[1],-d)];
+ draw();
+ const a=p[0]===positions[0], b=p[1]===positions[1];
+ msg.textContent=a&&b?'Les deux lucioles sont bloquées.':a?'La dorée reste sur place.':b?'La bleue reste sur place.':flies.some(el=>el.classList.contains('home'))?'Une seule luciole au nid.':'Les deux lucioles avancent en sens inverse.';
+ if(flies.every(el=>el.classList.contains('home'))){
+  finished=true;
+  msg.textContent=level?'Les deux lucioles sont rentrées !':'Bien joué ! Place à la seconde salle.';
+  timer=setTimeout(()=>{
+   if(!level)return start(1);
+   board.insertAdjacentHTML('beforeend','<div id="finish"><h2>✦ Bravo ! ✦</h2><p>Les deux salles sont terminées.</p><button id="again">Rejouer</button></div>');
+   buttons.forEach(b=>b.disabled=true);
+   const replay=document.querySelector('#again');
+   replay.onclick=()=>start(0);
+   replay.focus({preventScroll:true});
+  },650);
+ }
+}
+buttons.forEach((button,i)=>button.onclick=()=>move(Object.values(steps)[i]));
+document.querySelector('#reset').onclick=()=>start(level);
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.key.toLowerCase()==='r')return start(level);
+ if(!Object.hasOwn(steps,e.key))return;
+ e.preventDefault();
+ if(!e.repeat)move(steps[e.key]);
+});
+start(0);
+</script>
+</html>

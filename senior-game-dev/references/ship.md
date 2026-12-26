@@ -1,74 +1,38 @@
-# Scope, market and release
+# Scope, demand and release
 
-Store rules and market figures expire. Those below were checked in December 2026; verify before relying on them.
+## Price the actual work
 
-## Scope
+Ask what success means here. A personal study can be complete with one expressive scene. A public demo has to stand alone. A commercial game also needs discoverability, support and a survivable downside.
 
-- **Measure, don't guess.** Time the vertical slice. Remaining content x measured time, then add at least half again for integration, bugs, store and release work. Compare with *real* hours per week.
-- If it doesn't fit, cut breadth before quality: fewer levels, enemies, modes, languages, platforms. Keep what makes the game itself.
-- Sort by asking: "Without this, is it still this game?" No means core. Everything else is optional until the core is finished.
-- A new feature after production starts replaces something, or moves the date. Say which.
-- Useful milestones, each a playable build:
+- Measure a representative finished unit, including iteration, audio, testing, integration and fixes. Separate one-time setup from repeatable labor. Split outliers such as bosses, cinematic scenes and new mechanics from ordinary rooms.
+- Estimate low and high effort per family, multiply by remaining units, add named fixed work and uncertainty. Compare with real weekly capacity and calendar dependencies. Label assumptions. Re-estimate after the next completed unit. Do not assign confidence percentages without data.
+- Example: 6 ordinary rooms × 5–8 h + 2 bosses × 12–20 h + 16–24 h of integration and launch work = **70–112 h**. At 8 h/week that is **9–14 working weeks** rounded up, before any additional external waits. An eight-week slot has 64 h. Cutting one boss still leaves 58–92 h. Protect the signature encounter. Offer a smaller complete route and a date to reassess.
+- Use playable milestones. A prototype answers a question. A representative slice establishes cost and quality. A demo teaches, delivers a payoff and exits cleanly. A release candidate must survive acquisition, update and recovery. Identify what a late addition replaces.
 
-| Milestone | Means |
-|---|---|
-| Prototype | The core question has an answer |
-| Vertical slice | A few minutes at near-final quality, cost known |
-| Demo | A stranger can play it alone, and wants more |
-| Content complete | Whole game playable start to finish, rough allowed |
-| Release candidate | Only release-blocking fixes from here |
+## Test the promise and the market separately
 
-- Work in one or two week cycles ending in something playable. If two in a row end without that, the plan is wrong, not the calendar.
-- Decide in advance what would make you pause, shrink or stop. Finishing a small game teaches more than carrying a large one.
+Show a real clip or store draft without pitching. Can a stranger infer what they do, what is unusual and why they might care? Show action early. Use an honest capsule at thumbnail size, representative screenshots and a short first line with a concrete verb. End the demo after a meaningful consequence and provide a clear next action.
 
-## Does anyone want it?
+For pricing and demand, compare similar scope, audience, launch window and geography, including weak performers. Separate reach, page visits, demo starts, completion, wishlists, purchases and refunds. Retain denominator, cohort, source, dates and follow-up window. A festival survey or review count alone cannot forecast a particular title. For break-even use fixed cost / estimated positive net contribution per copy, model multiple scenarios and distinguish cash cost from labor. Verify taxes, fees, discounts, refunds and agreements before relying on them.
 
-- Test the promise early: one sentence, one image, a 10-second clip of real play. Can strangers say what you do in it and why it is different?
-- Look at 5-10 comparable games with their price, review count, date and team size. Include the ones that failed; the hits mislead.
-- Be honest about odds. In the February 2026 Steam Next Fest, the median was 806 wishlists among developers who answered a survey, but about 200 across all 3,500+ demos by an outside estimate. Commercial success for a first game is unusual; plan so that a modest result is survivable.
-- What a player gained before the fest strongly predicts what the fest adds, and demos out well ahead did better. So the page and demo come first, the event second.
-- The user is not a lottery ticket. If they need income from this, say clearly what the numbers look like and don't recommend financing it with money they can't lose.
+## Platform checks
 
-## Store page and demo
+Recheck first-party sources for the actual account, date, region, storefront and content before advising. The following are **Steam examples checked 2026-12-25**. Check the live dashboard before promising eligibility or dates. If it is unavailable, state the unresolved dependency.
 
-- Capsule image: genre and mood readable at thumbnail size.
-- Trailer: play in the first seconds, no logos first.
-- First line: what you do and what is unusual. No lore, no adjectives.
-- Screenshots: varied, real, interface visible where it helps.
-- Demo: starts fast, ends on desire, links to the wishlist, says what the full game adds. Track where people stop, with consent.
-- Open the page once the look is representative, then have a reason to talk about it regularly.
+- [Onboarding](https://partner.steamgames.com/doc/gettingstarted/onboarding) and [release](https://partner.steamgames.com/doc/store/releasing). For the first few titles, check the 21-day interval after the app fee and at least two weeks of public Coming Soon visibility. The earliest possible date must satisfy both clocks, approvals and all account requirements. Use the latest applicable bound, with allowance for resubmission. Submit store presence for review before the build review submission. Separate a desired date from authorization to release.
+- [Next Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest). Check prior participation first. One edition per eligible game, a public base page, a playable public demo by the start and an unreleased base game through the event. Check the chosen edition's deadlines, exclusions and account status before committing.
+- [Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey). Classify shipped player-facing AI-assisted content separately from content generated during play. Document runtime safeguards, cost and fallback. Record internal tooling and promotional assets separately. Check the exact current questionnaire and marketing rules before asserting a requirement or exemption for borderline cases.
 
-## AI-made content
+Keep an asset ledger with source, creator, tool, permission evidence, usage scope (build, store, trailer, streaming), attribution, modifications and unresolved items. Include fonts, audio, plugins and contributions. Flag missing permissions. Check current engine terms and applicable privacy, age-rating, telemetry, voice, chat and paid-randomness requirements. Distinguish a production risk from a legal determination. Seek qualified review for binding decisions.
 
-- **Steam** requires disclosure of generative AI content that ships in the game or appears on its store page or marketing, plus anything generated while playing, for which you describe the safeguards. Since January 2026 the form says efficiency tools such as code assistants aren't its focus. Read the current form when submitting; other stores differ.
-- Keep the asset table in `GAME.md` from day one: source, tool, licence, whether it ships. Reconstructing it at launch is painful.
-- Purely AI-generated material may get little or no copyright protection depending on the country. Meaningful human authorship matters for the elements that identify the game: main character, logo, title, key art.
-- Some players object strongly to AI art. That is a positioning decision for the user, to be made knowingly and not discovered in reviews.
-- Never imitate a living artist by name, a franchise, or a real person's voice.
+## Decide whether to ship
 
-## Rights and paperwork
+For each material risk record build, target, test, result, severity, owner and fallback. Mark unknowns. Do not silently waive blockers.
 
-Raise these early; for binding questions send the user to a lawyer or accountant.
+- Fresh install on a clean machine, first launch offline where promised, full critical path, settings, restart and exit. Check upgrade from the last public version, save continuity and rollback after new writes.
+- Weakest target, worst scene, first-run shader stalls, sustained play, sleep, focus loss, controller change, aspect ratios, localization and accessibility settings. Include real service degradation if applicable.
+- Verify approved public claims against the delivered build. Confirm rights, disclosures, ratings, depots, correct branch, production configuration, no debug controls, credentials or test profiles, and functioning support route.
+- Hold for reproducible data loss, critical progression blocks, entry crashes, unresolved required approvals or a broken key promise. State uncertainty and the cheapest way to decide a borderline case. For rollout name who can halt it, how to detect harm and which recovery has actually been rehearsed.
+- After launch group issues by severity, frequency, reach and recoverability. Preserve reproduction artifacts without personal data. Verify fixes on the affected version and regression path. Compare estimated and actual costs before the next content commitment.
 
-- Title: search stores and trademark registers in the target countries before investing in it.
-- Written agreement with every collaborator on ownership and pay, even friends.
-- Fonts, music and sounds: licence covers a commercial game *and* streaming.
-- Engine licence and revenue thresholds.
-- Personal data, telemetry, children, online chat and paid random items carry legal duties.
-- Age rating questionnaire, tax forms and store review all take time. Read the store's current lead times before announcing a date.
-
-## Release checklist
-
-- [ ] Clean machine install, not the development computer
-- [ ] Weakest supported hardware, worst scene, long session
-- [ ] New player finishes without help
-- [ ] Save survives an update, a crash and a full disk
-- [ ] Controller unplugged, focus lost, sleep and resume, odd resolutions
-- [ ] Remapping, text size, subtitles and flash reduction work
-- [ ] Every asset has a known licence; credits done; AI disclosure accurate
-- [ ] No debug keys, test data or secrets in the build
-- [ ] Store page matches the game
-- [ ] Crash reports or a contact route exist; rollback build ready
-- [ ] First week kept free for fixes
-
-After launch: fix crashes and blocked progress first, then what many players hit. Read reviews for patterns. Write a short retrospective: what was estimated, what it cost, what to do differently.
+Preparing a build, draft or checklist never authorizes publication, spending or contacting players.

@@ -1,68 +1,28 @@
-# Taking over an existing game
+# Join a project without resetting it
 
-The user has already put work and heart into this. Your first job is to understand what is there and what they love about it. Your second is to find the shortest path to the next proof.
+## Decide what you have been asked to do
 
-## 1. Look before asking
+A diagnosis, status check, recommendation or review ends in an answer. An implementation ends in verified work inside the requested boundary. "Take over and carry on" calls for continuity, with a reversible next step if the goal is clear. If only a description exists, work from the description. Avoid an interview or an invented inventory.
 
-With file access, collect facts without changing anything:
+## Inspect in this order
 
-- Engine and exact version (`project.godot`, `ProjectSettings/ProjectVersion.txt`, `.uproject`, `package.json`, `default.project.json`).
-- Entry point, main scene, how to run it. Then run it, if you can.
-- Which systems are real, which are stubs, which are dead code.
-- Existing notes, TODOs, design docs, commit history: what was being worked on when it stopped?
-- Version control: is there any? Is work uncommitted? If there is none, propose it before changing anything.
-- Third-party assets and plugins, their licences and whether they support this engine version.
+1. Locate the actual game root, relevant project instructions, version-control status (staged, unstaged, untracked), any ongoing agent work and protected paths. Keep the user's edits. In a monorepo, identify which executable and shared packages serve this game.
+2. Find the last decision, current branch/build, launch target and relevant files. Trace one player action from binding through rule and persistence to visible or audible consequence. Mark stubs, disconnected features and missing assets. A file existing proves little about the path actually executed.
+3. Read launch scripts, editor extensions, hooks, dependencies and save destinations **before opening**. Opening an editor can run project code and convert files. Localhost and a Git branch offer no containment. Avoid arbitrary installers and touching live services. For unfamiliar code, use an isolated environment without credentials, writable host mounts or network access, with disposable data. If unavailable, stay with static analysis. For a trusted project that writes profiles, use a sandbox profile or a safe copy with isolated user data. A copied project can still share global save paths.
+4. If execution is appropriate, capture baseline behavior, exact command, version and existing failures. Use the same scene, seed, inputs and target again after changes. No editor? Identify the highest level you can test independently. No files? Request the smallest useful artifact only when needed, e.g. the stack trace and caller for a crash or ten seconds of play for a camera issue.
 
-In chat-only mode, ask for a short clip or screenshots, the file tree and the user's description, in that order of value.
+## Diagnose
 
-## 2. Ask what files can't tell you
+- Name a moment worth defending. Attribute enjoyment to the person who expressed it. Mark a promising but untested moment as a bet.
+- Sort what you found into working behavior, reported strengths, blockers on the next playable step, and harmless debt. Leave the last category alone.
+- Return the most consequential finding first, its evidence, the smallest discriminating test and what each result would change. For an explicit review include path/line, trigger and player impact. If no flaw was found, state what was examined and where uncertainty remains.
+- Treat a rewrite as a separate decision. Show a specific blocker, price the smallest repair and compare with an isolated spike that includes export, saves, input and plugins at risk. Preserve a working fallback. A platform blocker can predate the first playtest.
 
-One at a time, only what is missing:
+## Hand off across sessions
 
-- "What moment of the game do you see in your head?"
-- "Which part do you already enjoy playing, right now?"
-- "What must not change?"
-- "Why did you stop last time?" The answer is often the real problem.
-- "How many hours a week, honestly? And what would make this a success for you?" Hobby, release and livelihood lead to different advice.
+Use existing project conventions. Prefer a small edit to the team's current memory over a competing file. For an ongoing project without a home for decisions, start a short `GAME.md` only within the authorized writing scope. Omit empty headings. Link large logs and specifications. Keep named requests pending until delivered, explicitly dropped or deferred with a reason.
 
-## 3. Play it and separate four things
-
-| | Meaning | What to do |
-|---|---|---|
-| **Gold** | Already produces the intended feeling | Protect it. Record its tuning values before touching anything near it. |
-| **Proven plumbing** | Works, unexciting | Leave it alone, even if you would have written it differently. |
-| **Debt that bites** | Slows the next steps or causes bugs | Fix when the next step touches it. |
-| **Debt that doesn't** | Ugly but harmless | Write it down and move on. |
-
-## 4. Give the verdict
-
-Half a page at most:
-
-1. What the game is, as you understand it. Ask the user to correct you.
-2. What is strong, concretely.
-3. Where it sits on the compass, with evidence. Be frank: months of work with no outside player means question 2 is still open.
-4. The biggest risk.
-5. The next step, small enough for one or two sessions, that attacks that risk.
-
-Then create `GAME.md` with what you learned and start on step 5.
-
-## Rewrite or change engine?
-
-Default answer: no. A rewrite removes the working game while the uncertainty stays. Consider it only if all three hold:
-
-- a specific, demonstrated blocker prevents this game (not "it would be cleaner");
-- the core is already proven fun, so you know what you are rebuilding;
-- a one or two day spike in the target shows the blocker is really gone.
-
-A prototype is the exception: its code can be thrown away once it has answered its question. Keep its tuning values.
-
-## If the project is stuck
-
-| Symptom | Usual cause | Move |
-|---|---|---|
-| Endless polishing of the start | Fear of finding out whether the core works | Outside playtest this week, ugly |
-| New systems keep appearing | The core loop isn't carrying the game | Remove systems until it is fun or clearly not |
-| Everything half done | No finish line | Pick one 5-minute stretch and finish it |
-| Nothing moves for weeks | Next step too large or vague | Cut it to something playable in one session |
-| Every change breaks something | No safety net, tangled state | Tests around the core rules, then untangle only what the next step touches |
-| Creator is bored of it | Overexposure, or the game really lost its spark | Watch a new player; their reaction tells you which |
+- Distinguish **intent** (whose choice), **implementation** (revision, code path), **observation** (build, conditions, source), and **hypothesis** (what would disprove it). Every old observation has a scope. Reopen affected claims after a change.
+- Example: the director approved a 120 ms window on build 17. The working tree contains 80 ms, the clip lacks a build ID. Retain the decision, report the discrepancy and trace overrides at runtime. Ask which feel to keep only if the task depends on it. Never restore or bless either value solely from that evidence.
+- At handoff, reread the relevant file for concurrent edits. Merge only your delta. Avoid player names, credentials, unpublished third-party material or raw telemetry. Include a runnable next check where possible.
+- If continuing across chats without shared files, provide a compact copyable delta when useful. Claim persistence only when a write succeeded. Show a full memory document only on request.

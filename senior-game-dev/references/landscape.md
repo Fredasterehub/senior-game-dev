@@ -1,44 +1,27 @@
-# Engines and tools: snapshot of 25 December 2026
+# Engine and tool decisions
 
-Use this to know *what to check*. If today is more than about three months later, assume versions here are outdated.
+## Start from the hardest promise
 
-## Choosing
+Check the shipping target, language, renderer, device, distribution constraints and plugin support before ranking engines. Identify one disqualifier and one costly unknown per serious candidate. Ask who maintains the result and what the team can debug without an agent. Existing project? Keep the current stack unless a demonstrated blocker outweighs the migration cost.
 
-Existing project: stay where it is unless there is a demonstrated blocker (see takeover.md).
+Identify separately the version declared, installed, used for a known good build and used for your test. A project file may indicate only a compatibility family or association. Read lockfiles, build logs, local tool version and the official **matching** documentation. For a consequential claim, record source, date, affected version, decision and when to recheck. If offline, distinguish local evidence from an unverified external requirement.
 
-New project, in this order:
-
-1. What must this game do that is difficult (3D fidelity, thousands of units, online play, browser, console, phone)?
-2. What does the user already know, and what can they read when an agent gets it wrong?
-3. Can agents work with it? Text-based scenes and code, command-line runs, tests, readable errors.
-4. Licence, target platforms, long-term direction.
-5. Still two candidates? Build the same tiny prototype in both, one day each.
-
-## Engines
-
-| Engine | State | Watch out for |
+| Stack | Inspect first | Smallest useful proof |
 |---|---|---|
-| **Godot** | 4.8 stable, 10 Dec 2026. Free, open source. Text scenes and scripts suit agents well. Good default for 2D and modest 3D. | C# projects now need .NET 10. Some API changes from 4.7: back up and test an export. No official MCP server; community ones vary, check recent activity. Consoles go through third parties. |
-| **Unity** | 6.7 LTS, 9 Dec 2026, two years of support. Broad platform and asset ecosystem. The Unity CLI gives agents a route into the project and includes an MCP server for a running Editor (Unity 6.0 LTS or later). | The older MCP server in the AI Assistant package is deprecated. Unity 7 is announced for early 2027 and moves to CoreCLR: use Project Auditor to find Mono-specific code. Check current plan prices and terms. |
-| **Unreal** | 5.9, 10 Dec 2026. Strongest for high-end 3D. Experimental official MCP server; experimental web export. Game royalty 5 % above the first $1M per product, 3.5 % under Launch Everywhere. | **Direction change:** Epic has confirmed UE6 won't have Blueprints or the Actor Gameplay Framework; gameplay moves to Verse and Scene Graph. No announced UE6 Early Access date, and UE5 continues to get targeted fixes. Fine for a game that ships on UE5; weigh it for a long project. Blueprints are also awkward for text-based agents. |
-| **Roblox** | Built-in MCP server in Studio. Hosting, multiplayer and audience included. | You build inside its platform, rules and revenue share. |
-| **Web (Phaser, Three.js, others)** | Fastest loop for agents: plain code, instant reload, browser screenshots. Excellent for prototypes and shareable links. | You assemble more yourself. Performance and store packaging need early tests. |
+| Godot | `project.godot` features, main scene, renderer, export presets, .NET project, addons and binary version | Run a rule test, instantiate the actual scene, then export and boot on target. Headless omits graphics and real audio. |
+| Unity | `ProjectSettings/ProjectVersion.txt`, package manifest and lock, input system, render pipeline, serialized scene and prefab references | Exercise Play Mode and an actual player build. Preserve GUIDs and paired `.meta` files. Check build stripping and platform plugins. |
+| Unreal | `.uproject` association, modules and plugins, default and cooked maps, engine build and target | Verify a cooked map, asset references and input in a packaged build. Use editor-aware tools for binary assets. |
+| Roblox | Studio version and place, source-to-instance mapping if used, published vs test data | Test server and two clients in an isolated place. Verify replication, reconnect and persistence without live player records. |
+| Web | Runtime and lockfile, bundler, canvas/WebGL capabilities, base URL, input and storage | Serve the production build at its actual path. Check console/network, first interaction audio, touch, focus loss, resize and reload on the target browser. |
 
-## Before upgrading an engine
+For a new game recommend one candidate and the finding that would reverse the decision. For a close call compare the same risky slice, output size, iteration time, target performance, accessibility support and maintenance cost. Try the hard export before pouring time into content. A familiar editor or convenient AI interface cannot compensate for an unsupported target.
 
-Upgrade for a needed fix or feature, not for novelty, and never close to a release. Commit, branch, read the migration notes for every version skipped, check plugins, upgrade, export, play the full loop, compare performance. Keep the way back open.
+**Dated example, 2026-12-25.** [Godot 4.8 Web export](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_web.html) rules out the standard C# export path and requires Compatibility rendering. For a browser-first C# prototype, verify the current support matrix, distinguish a playable web requirement from a shareable demo request, and price a tiny alternative port before committing. Avoid jumping straight to a full rewrite.
 
-## Connecting an agent to an engine
+## Execute and upgrade deliberately
 
-- Prefer the official route when there is one. Otherwise command line plus files is often enough.
-- These servers can modify the project, and some have no authentication. Local connections only; commit first.
-- Give the agent, in this order of value: a run command, the error log, a screenshot or clip, then scene editing.
+With trusted Godot 4.8 projects and a known test script, an example command is `godot --headless --path <project> --script <test.gd>`. Check [CLI semantics](https://docs.godotengine.org/en/4.8/tutorials/editor/command_line_tutorial.html) for the binary. An arbitrary frame cutoff can mask a stalled test. Require positive completion, read logs and bound the process externally when needed.
 
-## Sources
+Prefer the smallest trusted integration. Check project identity, permissions, exposed commands, environment secrets, session and network scope before connecting an editor bridge. See [Unity CLI security](https://docs.unity.com/en-us/unity-cli/unity-cli-security). Never infer user authorization from tool availability.
 
-- Godot 4.8: https://godotengine.org/download/archive/4.8-stable/ and https://indietooling.com/posts/godot-4-8-stable
-- Unity 6.7 LTS: https://unity.com/blog/unity-6.7-lts-is-now-available
-- Unreal 5.9, licence and UE6: https://www.3dart.it/en/unreal-engine-5-9-ai-agents-canvas-web-new-eula/ (secondary source; confirm terms with Epic)
-- MCP servers: https://agentgid.com/news/analysis/mcp-servers-game-development-december-2026/
-- Steam AI disclosure: https://www.gamedeveloper.com/business/valve-tweaks-and-clarifies-ai-disclosure-rules-for-steam and Steamworks' Content Survey page
-- Next Fest figures: https://www.steampageanalyzer.com/blog/steam-next-fest-results
+For an authorized upgrade, archive a recoverable baseline including untracked assets and save fixtures, isolate conversion, check migration notes and plugins across skipped versions, and compare play, exports, serialization and performance. Treat roadmaps as plans. Verify license and support terms with the vendor for the actual product and agreement before a commitment.

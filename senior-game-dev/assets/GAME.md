@@ -1,74 +1,23 @@
-# [Working title]
+# [Game] · [date] · [build or branch, flag local changes]
 
-_Last updated: YYYY-MM-DD by [person or model]_
+## Promise
+[Player action or experience] → [unusual consequence] → [intended effect].
+Protect [creator decision and source]. Resist [tempting change and cost].
 
-## The game in one sentence
-[Player] [does what, with what twist] so that they feel [feeling].
+## Current question
+- [Decision at stake]. Alternative explanation [rival].
+- Try [smallest playable change or observation]. Keep if [signal]. Revisit if [counterexample].
+- Next action [owner, exact scene or command, expected observation].
 
-## Non-negotiables
-What must survive every compromise. In the creator's own words, 2-4 lines.
--
-
-## What this game is not
-Tempting directions we refuse, and why.
--
-
-## Compass
-| Question | Status (proven / assumed / open) | Evidence |
-|---|---|---|
-| 1. What is it? | open | |
-| 2. Is the core fun? | open | |
-| 3. Can we make it at quality? | open | |
-| 4. Does anyone want it? | open | |
-| 5. Can we finish it? | open | |
-| 6. Is it ready? | open | |
-
-**Biggest risk right now:**
-
-## Now
-- **Goal:**
-- **Hypothesis:**
-- **Drop it if:**
-- **Next step:**
-
-## What exists and works
-Only what has been seen running. Note how to launch it.
-- Launch:
--
-
-## Known problems
--
-
-## Technical facts
-- Engine and exact version:
-- Target platforms and minimum hardware:
-- Performance target:
-- Run / test / build commands:
-- Conventions agents must follow:
-- Do not touch:
-
-## Tuning values that feel right
-Values validated by playing, with date. Do not change without asking.
-| Value | Setting | Validated |
-|---|---|---|
-
-## Decisions
-| Date | Decision | Why | Reopen if |
+## Evidence
+| Claim | Kind | Source, revision, target and conditions | Limit or recheck trigger |
 |---|---|---|---|
+| [one concrete claim] | [intent / code / run / seen / player report / hypothesis] | [where to verify] | [what could change it] |
 
-## Playtests
-| Date | Who / how many | Question | What they did | Consequence |
-|---|---|---|---|---|
-
-## Constraints
-- Hours per week really available:
-- Budget:
-- Target date, if any:
-
-## Assets and rights
-| Asset | Source (made / bought / free / AI, which tool) | Licence | Ships? |
-|---|---|---|---|
-
-## Parked
-Good ideas, not now.
--
+## Constraints and continuity
+- [Target, input, accessibility, real capacity or deadline that matters]
+- [Engine declared vs tested, launch, tests, export, safe profile]
+- [Protected files or tuning, accepted trade-offs, who decided and why]
+- [Known breakage or conflict, reproduction, actual vs expected]
+- [Requested but pending, blocked or deferred work, next decision]
+- [Links to asset provenance, store requirements, design or run logs if used]

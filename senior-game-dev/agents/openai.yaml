@@ -1,0 +1,4 @@
+interface:
+  display_name: "Senior Game Dev"
+  short_description: "Design, test and ship distinctive playable games"
+  default_prompt: "Use $senior-game-dev to review my game, identify the biggest risk and recommend the next playable test."
