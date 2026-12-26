@@ -1,23 +1,31 @@
-# [Game] · [date] · [build or branch, flag local changes]
+# [Game] · [as of date]
 
-## Promise
-[Player action or experience] → [unusual consequence] → [intended effect].
-Protect [creator decision and source]. Resist [tempting change and cost].
+## Resume here
+- **Promise** — [what the player experiences and what makes it distinctive]
+- **Playable** — [verified build or revision, launch path, controls and safe profile]
+- **Protect** — [approved decision, owner and why. Include units and context for tuning]
+- **Next** — [who can take the next step, specific action and expected observation]
+- **Open** — [choice or reported issue, conflicting evidence, who decides]
+- **Parked** — [requested work, reason and when to reconsider]
 
-## Current question
-- [Decision at stake]. Alternative explanation [rival].
-- Try [smallest playable change or observation]. Keep if [signal]. Revisit if [counterexample].
-- Next action [owner, exact scene or command, expected observation].
+Keep only the sections that help the next person. Link to existing records for details and history.
+
+## Delivery
+- [Smallest complete experience and what counts as finished]
+- [Next milestone, target date if any, external waits and latest handoff]
+- [Confirmed capacity by owner, remaining counts, unit costs and fixed work]
+- [First cut, trigger, checkpoint and decision owner]
+
+## People and work in progress
+- [Contributor, task, files in use, dependencies and next check-in]
+- [Return artifact, integrator, acceptance check and shared note editor]
+- [Pending human review, build to try, question and independent work]
 
 ## Evidence
-| Claim | Kind | Source, revision, target and conditions | Limit or recheck trigger |
-|---|---|---|---|
-| [one concrete claim] | [intent / code / run / seen / player report / hypothesis] | [where to verify] | [what could change it] |
+- [Decision being tested, plausible alternative and what would change the decision]
+- [Claim, source, build, conditions and limit. Separate intent, implementation, observation and inference]
+- [Changes since last check, known breakage, reproduction and expected behavior]
 
-## Constraints and continuity
-- [Target, input, accessibility, real capacity or deadline that matters]
-- [Engine declared vs tested, launch, tests, export, safe profile]
-- [Protected files or tuning, accepted trade-offs, who decided and why]
-- [Known breakage or conflict, reproduction, actual vs expected]
-- [Requested but pending, blocked or deferred work, next decision]
-- [Links to asset provenance, store requirements, design or run logs if used]
+## Project links
+- [Targets, engine and version, tests, export and recovery]
+- [Decisions, prior observations, asset provenance and release records]

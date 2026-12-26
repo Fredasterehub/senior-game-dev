@@ -1,5 +1,7 @@
 # Banc d’essai de Senior Game Dev
 
+Pour la continuité entre collaborateurs, voir le [test de relais](relay.md).
+
 Sommaire — vérifications locales, comparaison, cas G / R / N / E / P / H / J, réserve et déclenchement.
 
 Les cas sont **extérieurs** au skill. Les dossiers de captures et les deux projets sont synthétiques. Ne partagez avec l’agent que la consigne et les fichiers désignés. Conservez les critères, le corrigé et les autres essais hors de son contexte.

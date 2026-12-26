@@ -17,6 +17,8 @@ Check           | trigger + observable + counterexample + evidence status
 
 Follow actual callers and bindings. Make the smallest coherent change across the necessary layers. A request with several linked requirements stays open until their combined path is checked or explicitly marked unverified. Keep one authority per state. Prefer existing conventions and engine primitives. Separate input intent, simulation and presentation where that creates a useful test seam. Expose tunables at the project's existing edit point. Avoid new dependencies, migrations, generated-file churn and speculative architecture. Identify any temporary substitute and its impact.
 
+Keep secrets and privileged service operations out of distributed clients and assets. Check project boundaries before adding a service dependency.
+
 ## Define time before writing a timer
 
 - Choose a clock for the rule. Physics ticks for discrete simulation, audio playback time for rhythm, monotonic elapsed time for real deadlines, authoritative server time for shared results, UI time for menus. Specify how pause, slow motion, stalls, suspend and replay affect it.
@@ -34,6 +36,10 @@ Follow actual callers and bindings. Make the smallest coherent change across the
 
 **Worked counterexample.** A dash ends at x=8 with one stamina charge spent. A solid gate stands at x=9. A faulty step goes 7 → 11 → 8, trips a switch behind the gate and corrects itself. Destination and final stamina both pass. Trace contacts and trigger events through each swept segment, assert zero forbidden overlaps or switch events, one charge and control restored on the specified tick. Test a valid path through an open gate too. Sampling only endpoints can still miss a crossing inside a step.
 
-## Collaborate without losing the integration
+## Build a bounded check
 
-For parallel work assign disjoint ownership, including scene resources, metadata and project settings. Agree on a shared contract, baseline and integration owner. A reviewer starts from the request, diff, raw results and runnable artifact when available. Have them produce a counterexample or a remaining gap. Re-run the integrated path after merging changes. If alone, reserve an independent adversarial pass. Never imply a second reviewer was used unless it happened.
+Use the project's existing test entry point where possible. Start in a disposable state. Reproduce a controlled sequence with a known clock and seed if relevant. Step the actual rule, assert events in order and emit a completion marker only after the last check. Stop on a real failure or external timeout. A missing marker or zero executed cases is inconclusive even on a green process exit.
+
+Run the input path separately when injecting actions bypasses bindings. With manual stepping, disable the live update loop for that test so it cannot double-step. Keep test controls out of public builds. For turn-based games trace decisions, queued effects and undo instead of inventing a frame count.
+
+If successive fixes fail the same way, stop changing constants. Trace the first divergence across input, state, feedback and persistence. Check duplicate listeners after reload, callbacks on freed actors, overrides, clock mix-ups and differences between editor and packaged assets. Keep the smallest sequence that exposed the fault as a regression test.

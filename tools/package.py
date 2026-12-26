@@ -13,7 +13,7 @@ EXPECTED = {
     "SKILL.md", "LICENSE", "agents/openai.yaml", "assets/GAME.md",
     "scripts/frame_budget.py",
     *(f"references/{name}.md" for name in
-      ("design", "build", "systems", "ship", "takeover", "landscape", "playtest")),
+      ("design", "build", "systems", "ship", "takeover", "landscape", "playtest", "team", "production")),
 }
 
 
@@ -40,8 +40,9 @@ def files(source):
     require(match and 1 <= len(match[1]) <= 1024 and ": " not in match[1],
             "Unexpected frontmatter for this package")
     require(len(main.splitlines()) < 500, "Keep entry point short")
+    linked = set()
     for rel in entries:
-        if rel.startswith(("references/", "scripts/", "assets/")):
+        if rel.startswith(("references/", "assets/")):
             require(f"]({rel})" in main, f"Orphaned resource: {rel}")
         if not rel.endswith(".md"):
             continue
@@ -52,6 +53,10 @@ def files(source):
             require(path.resolve().is_relative_to(root) and
                     path.resolve().relative_to(root).as_posix() in EXPECTED,
                     f"{rel} has broken or external path: {link}")
+            linked.add(path.resolve().relative_to(root).as_posix())
+    for rel in entries:
+        if rel.startswith("scripts/"):
+            require(rel in linked, f"Unreferenced script: {rel}")
     require(b"$senior-game-dev" in entries["agents/openai.yaml"], "Prompt missing skill name")
     require(b"Fredastere" in entries["LICENSE"], "Missing license credit")
     return entries

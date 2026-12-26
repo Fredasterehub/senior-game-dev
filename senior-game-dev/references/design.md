@@ -4,7 +4,7 @@
 
 Ask what the player notices, expects, risks, does and discovers. Follow the effect into the next choice. Also allow play about rhythm, expression, discovery, interpretation or simply presence. The constraint can live in sound, framing or ambiguity. Replacing a theme is a useful probe, never a veto on art-led games.
 
-For a pitch, return one playable moment, a reason it could fail, and the cheapest way to see it. For ideation, explore genuinely different verbs or relations, choose a favorite and explain what is lost. Search for adjacent works before making a novelty claim. Borrow principles and create original expression.
+For a pitch, return one playable moment, a reason it could fail, and the cheapest way to see it. For ideation, explore genuinely different verbs or relations. Try removing a familiar rule, reversing who acts or letting a choice change a later situation. Choose a favorite and explain what is lost. Search for adjacent works before making a novelty claim. Borrow principles and create original expression.
 
 **Worked example.** A courier can draw bridges with their own shadow. A longer bridge would extend reach. Try a movable lamp that requires the courier to leave the bridge to carry it. Now light placement changes both route and commitment. Try one gap, two lamp sockets and a return journey. Watch whether a player deliberately moves the lamp for the return. If they brute-force both sockets, separate unreadable shadows from a trivial choice before adding a resource meter. A game about calmly painting paths might actually benefit from the simpler bridge.
 
@@ -32,6 +32,8 @@ Turn adjectives into competing explanations. Separate input capture, acceptance,
 | Heavy strike feels weak | Same startup, reach, damage and recovery. First align contact pose and sound to the hit. Then separately try a stronger victim reaction. Ask when the player believed contact happened. | Deliberate commitment, enemy readability and next-input timing |
 | Jump feels unfair | Plot press, last grounded tick, landing and consumption. Separate late departure presses from early landing presses. Compare one grace window at a time against the original. | Apex, crossing distance, no double consumption |
 | Drift feels random | Replay the same input with a fixed camera, then soften only the camera lag. Check wheel slip and visible heading independently. | Predictable steering, deliberate loss of grip |
+| Tactical turns feel slow | Compare a queued turn at normal and accelerated playback. Ask players to predict the outcome before committing and reconstruct the order after resolution. | Preview accuracy, cancellation before commitment and readable causes after it |
+| Camera feels slippery | Repeat a turn near cover and in open space. Separate look input lag from follow smoothing and obstacle recovery. | Aiming precision, visible threats and player comfort |
 | Horror feels flat | Compare one passage with and without a recurring cue. Observe turns, pauses, route changes, then ask what was anticipated. | Silence and uncertainty, intelligible interaction |
 
 For an uncalibrated platformer, a small exploratory bracket such as 0, 3 and 6 simulation ticks at 60 Hz can reveal sensitivity. Treat these as experimental levels. Check actual level gaps and player skill before choosing. Record units, clock, build and who preferred the result.

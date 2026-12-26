@@ -6,6 +6,8 @@ Check the shipping target, language, renderer, device, distribution constraints 
 
 Identify separately the version declared, installed, used for a known good build and used for your test. A project file may indicate only a compatibility family or association. Read lockfiles, build logs, local tool version and the official **matching** documentation. For a consequential claim, record source, date, affected version, decision and when to recheck. If offline, distinguish local evidence from an unverified external requirement.
 
+For any stack, locate the actual entry point, authored files, version, bounded check and target export. Treat these examples as starting points.
+
 | Stack | Inspect first | Smallest useful proof |
 |---|---|---|
 | Godot | `project.godot` features, main scene, renderer, export presets, .NET project, addons and binary version | Run a rule test, instantiate the actual scene, then export and boot on target. Headless omits graphics and real audio. |
@@ -16,11 +18,20 @@ Identify separately the version declared, installed, used for a known good build
 
 For a new game recommend one candidate and the finding that would reverse the decision. For a close call compare the same risky slice, output size, iteration time, target performance, accessibility support and maintenance cost. Try the hard export before pouring time into content. A familiar editor or convenient AI interface cannot compensate for an unsupported target.
 
-**Dated example, 2026-12-25.** [Godot 4.8 Web export](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_web.html) rules out the standard C# export path and requires Compatibility rendering. For a browser-first C# prototype, verify the current support matrix, distinguish a playable web requirement from a shareable demo request, and price a tiny alternative port before committing. Avoid jumping straight to a full rewrite.
+## Protect authored work
+
+Inspect actual references and the import pipeline before moving or regenerating anything. Prefer the project's editor-aware operation. Keep source files, stable identities and relevant metadata together. Verify the consuming scene after reimport and again in the export. A successful compile can leave a missing binding.
+
+- **Godot** — Preserve [resource UIDs](https://docs.godotengine.org/en/stable/classes/class_resourceuid.html), sidecars and external references. Let the engine generate identities. Check inherited scenes, signal wiring, exported overrides and string paths independently.
+- **Unity** — Keep assets and folders paired with their [metadata](https://docs.unity3d.com/Manual/AssetWorkflow.html). Check prefab variants, serialized fields and scene overrides for lost references. Avoid a competing editor session on the same checkout.
+- **Unreal** — Use asset-aware tooling for binary maps and assets. Check [redirectors](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-redirectors-in-unreal-engine), unloaded dependents, Blueprint defaults and the cooked result after renaming.
+- **Code-first and web** — Check case-sensitive paths, actual deployment base, dependency versions and packaged assets. An in-memory simulation can pass while the shipped controller or first audio gesture fails.
+
+For a platform constraint, prove the smallest target export with the real language, renderer and one risky dependency. If a browser demo fails, separate a hard browser requirement from the need for an easy playtest before recommending a port.
 
 ## Execute and upgrade deliberately
 
-With trusted Godot 4.8 projects and a known test script, an example command is `godot --headless --path <project> --script <test.gd>`. Check [CLI semantics](https://docs.godotengine.org/en/4.8/tutorials/editor/command_line_tutorial.html) for the binary. An arbitrary frame cutoff can mask a stalled test. Require positive completion, read logs and bound the process externally when needed.
+Check the installed runner's help and project scripts. Use the smallest trusted test that exercises the claim. Give automated runs both an explicit completion condition and a wall-clock timeout. A frame limit may quit a hung test without ever reaching an assertion.
 
 Prefer the smallest trusted integration. Check project identity, permissions, exposed commands, environment secrets, session and network scope before connecting an editor bridge. See [Unity CLI security](https://docs.unity.com/en-us/unity-cli/unity-cli-security). Never infer user authorization from tool availability.
 
