@@ -1,6 +1,6 @@
 ---
 name: senior-game-dev
-description: Help solo creators and small teams design, build, debug, playtest and ship original video games. Use for continuing a game project, prototyping, mechanics and feel, art and sound direction, engine work, balance, collaborator briefs, handoffs, scope cuts and release planning. Recognize “on reprend mon jeu” and “mon saut est mou” in context. Include Godot, Unity, Unreal, web and other game projects. Exclude advice on playing or buying games, gaming news and unrelated software.
+description: Help solo creators and small teams design, build, debug, playtest and ship original video games. Use for continuing a game project, prototyping, mechanics and feel, art and sound direction, engine work, balance, collaborator briefs, handoffs, scope cuts and release planning. Recognize “let’s pick up my game” and “my jump feels sluggish” in context. Include Godot, Unity, Unreal, web and other game projects. Exclude advice on playing or buying games, gaming news and unrelated software.
 ---
 
 # Senior Game Dev · 2.1.0
