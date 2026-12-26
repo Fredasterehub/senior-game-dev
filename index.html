@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Senior Game Dev — An open-source skill for AI agents</title>
-<meta name="description" content="Give your AI agent a game developer’s approach to design, debugging, playtesting, and shipping. A free, portable skill for solo creators and small teams.">
+<meta name="description" content="Give your AI agent a senior game developer’s approach to creative decisions, testing, and release planning. You keep the final say.">
 <meta name="theme-color" content="#f8f3e9">
 <link rel="canonical" href="https://fredasterehub.github.io/senior-game-dev/">
 <meta property="og:title" content="Senior Game Dev">
-<meta property="og:description" content="Keep what makes your game strange. Build the next playable piece.">
-<meta property="og:image" content="https://fredasterehub.github.io/senior-game-dev/assets/cover.png">
+<meta property="og:description" content="A senior game developer’s approach to creative decisions, gameplay bugs, and shipping your game.">
+<meta property="og:image" content="https://fredasterehub.github.io/senior-game-dev/assets/cover.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="stylesheet" href="bench.css">
 <script src="site.js" defer></script>
 <script src="bench.js" defer></script>
@@ -22,7 +22,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell topbar">
 <a class="brand" href="#top"><img width="35" height="35" src="assets/mark.svg" alt="">Senior Game Dev</a>
-<nav aria-label="Main"><a href="#demo">Playtest bench</a><a href="#guides">Field guides</a><a href="#install">Quick start</a></nav>
+<nav aria-label="Main"><a href="#judgment">Why senior?</a><a href="#demo">Playtest bench</a><a href="#guides">Field guides</a><a href="#install">Quick start</a></nav>
 <a class="github" href="https://github.com/Fredasterehub/senior-game-dev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.16.68-3.82-1.34-3.82-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.18 1.74 1.18 1.01 1.75 2.66 1.24 3.31.95.11-.74.4-1.24.72-1.53-2.52-.28-5.17-1.26-5.17-5.6 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.44.11-3.01 0 0 .96-.31 3.12 1.16a10.8 10.8 0 0 1 5.67 0c2.16-1.47 3.12-1.16 3.12-1.16.62 1.57.23 2.72.11 3.01a4.4 4.4 0 0 1 1.17 3.05c0 4.36-2.66 5.31-5.19 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/></svg> GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </header>
 <main id="main">
@@ -30,7 +30,8 @@
 <div class="intro">
 <div class="micro kicker"><span class="stripe"></span>Open-source agent skill <span class="version">v2.1.0</span></div>
 <h1 id="title">Senior<br>Game Dev<span>.</span></h1>
-<p>Give your AI agent a game developer’s eye for feel, bugs, and scope. Go from first idea to release with a game that still feels like yours.</p>
+<p class="promise">Give your AI agent the judgment of a senior game developer.</p>
+<p class="purpose">Your agent challenges the plan, builds the next playable piece, and checks what could break. You keep the final say.</p>
 <div class="actions"><a class="btn primary" href="https://raw.githubusercontent.com/Fredasterehub/senior-game-dev/main/dist/senior-game-dev-claude.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download skill</a><a class="btn secondary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg>Try the demo</a></div>
 </div>
 <div class="art">
@@ -41,19 +42,76 @@
 </div>
 </section>
 <div class="shell hosts"><span class="micro">Use with</span><div class="platforms">
-<a href="#install" data-host="codex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5m8 0h6M3 2h18a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>Codex</a>
-<a href="#install" data-host="claude"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" transform="rotate(0 14 14)" d="M13.1 14 12.4 2 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(25.714285714285715 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(51.42857142857143 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(77.14285714285714 14 14)" d="M13.1 14 12.4 2 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(102.85714285714286 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(128.57142857142858 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(154.28571428571428 14 14)" d="M13.1 14 12.4 2 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(180 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(205.71428571428572 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(231.42857142857142 14 14)" d="M13.1 14 12.4 2 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(257.14285714285717 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(282.85714285714283 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(308.57142857142856 14 14)" d="M13.1 14 12.4 2 15.4 1 14.9 14Z"/><path fill="currentColor" transform="rotate(334.2857142857143 14 14)" d="M13.1 14 12.4 0.5 15.4 1 14.9 14Z"/></svg>Claude Code</a>
-<a href="#install" data-host="agy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 19C8 19 7 5 12 5S16 19 23 19M6 19C10 17 10 11 12 11S14 17 18 19"/></svg>Antigravity</a>
-<a href="#install" data-host="hermes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-5 5H8L3 4Zm4 8h12l-5 5h-3l-4-5Zm5 8h3l-3 3"/></svg>Hermes</a>
+<a href="#install" data-host="codex"><img src="assets/codex.png" alt="" width="32" height="32">Codex</a>
+<a href="#install" data-host="claude"><img src="assets/claude.png" alt="" width="32" height="32">Claude Code</a>
+<a href="#install" data-host="agy"><img src="assets/antigravity.svg" alt="" width="32" height="32">Antigravity</a>
+<a href="#install" data-host="hermes"><img src="assets/hermes.png" alt="" width="32" height="32">Hermes</a>
 </div></div>
+<section id="judgment" class="shell block" aria-labelledby="why">
+<div class="micro kicker"><span class="stripe"></span>01 / Why senior?</div>
+<div class="section-head"><h2 id="why">“Can we add a<br>grappling hook<span>?</span>”</h2>
+<p>Your agent can write the code for a hook. Should it? That depends on what you’ve already built and how close you are to release.</p></div>
+<svg width="0" height="0" aria-hidden="true" class="drawing-defs"><defs>
+<g id="pawn" stroke="#1b201f" stroke-width="1.8">
+<path d="M-5-8v7M5-8v7" stroke-width="5" stroke-linecap="round"/>
+<rect x="-11" y="-17" width="6" height="11" rx="1.5" fill="#fc6029"/>
+<rect x="-7" y="-18" width="14" height="13" rx="3" fill="#fc6029"/>
+<circle cx="0" cy="-24" r="10" fill="#fc6029"/>
+<rect x="-1" y="-28" width="11" height="8" rx="4" fill="#1b201f"/>
+<path d="M3-26h4" stroke="#7edde0"/>
+</g>
+</defs></svg>
+<div class="calls">
+<article>
+<h3 class="micro">Creative vision</h3>
+<svg viewBox="0 0 296 136" aria-hidden="true" class="route"><path d="M5 104H72V125H5zM218 76H291V125H218z" class="floor"/>
+<path class="edge" d="M6 104H72M219 76H291"/>
+<path d="M72 104h21v-4h21v-4h21v-4h21v-4h21v-4h21v-4h20v-4" stroke="#7d786d" stroke-width="2" fill="none"/>
+<path class="trace" d="M54 72Q148 123 243 55"/>
+<path class="rope" d="M125 82 156 14"/>
+<circle cx="156" cy="14" r="6" class="peg"/><path class="steel" d="m151 21-10 4m19-4 8 4"/>
+<use href="#pawn" transform="translate(126 88) rotate(20)"/>
+<path d="m230 55 14-2-3 13" class="arrow"/></svg>
+<h4>Try it today.</h4>
+<p><b>First prototype.</b> Give players a hook and a staircase to the same ledge. If they swing across, then turn around to do it again, you may have found the heart of the game.</p>
+</article>
+<article>
+<h3 class="micro">Engineering judgment</h3>
+<svg viewBox="0 0 296 136" aria-hidden="true" class="route"><path d="M5 104H72V125H5zM218 76H291V125H218zM121 91H157V103H121z" class="floor"/>
+<path class="edge" d="M6 104H72M219 76H291M121 91H157"/>
+<path class="safe" d="M54 93Q91 38 136 81Q177 35 231 66"/>
+<path class="trace" d="M54 69Q148 35 243 55"/>
+<path class="rope" d="M33 88 156 14"/>
+<circle cx="156" cy="14" r="6" class="peg"/><use href="#pawn" transform="translate(33 103)"/>
+<path d="m230 55 14-2-3 13" class="arrow"/>
+<g stroke="#1b201f" stroke-width="1.4" fill="#ffbc53" transform="translate(130 75) rotate(-15)">
+<path d="M4-2h19v7h-4V2h-4v4h-4V2H4z"/><circle r="6.5"/><circle r="2.3" fill="#f8f3e9"/></g></svg>
+<h4>Check what breaks.</h4>
+<p><b>Levels are built.</b> The hook could let players skip a key and reach a locked door with no way back. Test the biggest shortcut before rebuilding every room.</p>
+</article>
+<article>
+<h3 class="micro">Production discipline</h3>
+<svg viewBox="0 0 296 136" aria-hidden="true" class="route"><path class="floor" d="M5 104H72V125H5zM218 76H291V125H218z"/>
+<path class="edge" d="M6 104H72M219 76H291"/>
+<path d="M183 76H218V125H183z" class="extension"/>
+<path class="safe" d="M54 93Q124 0 199 69m-13-2 14 3-5-13"/>
+<use href="#pawn" transform="translate(42 103)"/>
+<path d="M218 65V30m-5 3h33l-8 9 8 9h-27" fill="#fc6029" stroke="#1b201f" stroke-width="1.9"/>
+<path d="M213 99h-25l6-6m0 12-6-6" stroke-width="2" stroke="#076661" fill="none"/></svg>
+<h4>Move the ledge.</h4>
+<p><b>One week to launch.</b> If players keep missing one jump, extend that landing and watch them try again. Save the hook for later unless it changes what the game is about.</p>
+</article>
+</div>
+<p class="your-call">Still want the hook? <strong>It’s your game.</strong> Ask what you’d have to cut to make room for it.</p>
+</section>
 <section id="demo" class="shell block">
-<div class="micro kicker"><span class="stripe"></span>01 / Playtest bench</div>
+<div class="micro kicker"><span class="stripe"></span>02 / Playtest bench</div>
 <div class="section-head"><h2>The dash that fooled<br>the test<span>.</span></h2>
-<p>In this scripted example, the player stops at the gate and spends one charge. Both checks pass. Replay the dash to see how the switch behind the gate still fires.</p></div>
+<p>The player stops at the gate. One charge is spent. Both tests pass. A senior developer asks what a broken dash could get right. Run this scripted example and watch the switch behind the gate.</p></div>
 <div id="bench-demo"><p>One faulty step moves the player from 7 to 11 and back to 8. The switch at 10 fires even though the gate is at 9. Check the entire path and stop at 8 before the player ever crosses the gate.</p></div>
 </section>
 <section id="guides" class="shell block">
-<div class="micro kicker"><span class="stripe"></span>02 / Field guides</div>
+<div class="micro kicker"><span class="stripe"></span>03 / Field guides</div>
 <div class="section-head"><h2>What’s holding<br>your game back<span>?</span></h2><p>One skill, nine guides. Your agent reads the ones that fit the task. Pick a guide for a prompt to try. Copying adds the skill path. Adjust it to match your project.</p></div>
 <div class="guide-list">
 <details name="guides"><summary><span class="micro">01</span>Project review<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Find the last playable build. Trace one action through the actual game before deciding what needs repair.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/takeover.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>My prototype has three movement scripts. Find which one runs, what it controls, and what’s safe to leave alone. Don’t edit anything.</p><button class="copy" hidden>Copy prompt</button></div></div></details>
@@ -63,11 +121,11 @@
 <details name="guides"><summary><span class="micro">05</span>Game systems<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Follow frame times, save data, or network events to the first place reality departs from the rules.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/systems.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>My racing game reports a higher average frame rate, but the corner feels worse. Compare these two frame-time captures and find the worst sustained hitch.</p><button class="copy" hidden>Copy prompt</button></div></div></details>
 <details name="guides"><summary><span class="micro">06</span>Engines & tools<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Weigh engine choices against real constraints. Test the hardest part of getting a build onto the target device.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/landscape.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>Before we change engines, identify the smallest export test that would tell us if our existing game can work in a browser.</p><button class="copy" hidden>Copy prompt</button></div></div></details>
 <details name="guides"><summary><span class="micro">07</span>Collaboration<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Protect work in progress. Give each collaborator a clear starting point, a deliverable, and a way to check it.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/team.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>Our artist is editing the level. Give an animator and a tester separate briefs for a warning cue that works with sound off. Keep the scene in the artist’s hands.</p><button class="copy" hidden>Copy prompt</button></div></div></details>
-<details name="guides"><summary><span class="micro">08</span>Scope & schedule<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Count the time each person can actually give, including integration and review. Protect the game’s defining moment when making cuts.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/production.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>We have six weeks at six hours per week. Approval takes the last week. Four rooms need 6–8 hours each and packaging takes 10–12 hours. What fits if we keep the finale?</p><button class="copy" hidden>Copy prompt</button></div></div></details>
+<details name="guides"><summary><span class="micro">08</span>Scope & schedule<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Count the time each person can actually give, including integration and review. Protect the game’s defining moment when making cuts.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/production.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>We have six weeks at six hours per week. Approval takes the last week. Four rooms, including the finale, need 6–8 hours each and packaging takes 10–12 hours. What fits if we keep the finale?</p><button class="copy" hidden>Copy prompt</button></div></div></details>
 <details name="guides"><summary><span class="micro">09</span>Release<span class="indicator" aria-hidden="true"></span></summary><div class="guide-content"><div><p>Check what a player will actually download. Follow the path through installation, updates, and recovery.</p><a class="textlink" href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/references/ship.md">Read guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="prompt"><p>The new build loads old saves. Design a release check that also catches lost progress after saving, restarting, or rolling back. Use disposable profiles.</p><button class="copy" hidden>Copy prompt</button></div></div></details>
 </div></section>
 <section id="install" class="shell block">
-<div class="micro kicker"><span class="stripe"></span>03 / Quick start</div>
+<div class="micro kicker"><span class="stripe"></span>04 / Quick start</div>
 <div class="section-head"><h2>Take it into<br>your project<span>.</span></h2><p>Give your agent access to the skill and your project. Try the review prompt below, adjusting the path to match your files. Installation is optional.</p></div>
 <div class="start">
 <div><h3>1. Get the folder</h3>
@@ -81,11 +139,11 @@
 <details name="hosts" id="host-agy"><summary>Antigravity CLI<span class="indicator" aria-hidden="true"></span></summary><p>Put the folder inside <code>~/.agents/skills/</code><br>Ask <code>agy</code> to use the senior-game-dev skill in a new session.</p></details>
 <details name="hosts" id="host-hermes"><summary>Hermes Agent<span class="indicator" aria-hidden="true"></span></summary><p>Put the folder inside <code>~/.hermes/skills/</code><br>Use the active profile’s skills directory. Check <code>hermes skills list</code>.</p></details>
 </div></div>
-<div><h3>3. Start a review</h3><div class="prompt"><p>Read senior-game-dev/SKILL.md and review my last playable build and project notes. What’s the biggest risk to the player experience? Recommend one small test and tell me what result would change your mind. Leave my files unchanged.</p><button class="copy" hidden>Copy prompt</button></div></div>
+<div><h3>3. Start a review</h3><div class="prompt"><p>Read senior-game-dev/SKILL.md and review my game without changing files. What makes it worth playing? Challenge one assumption that could cost us time. Recommend the smallest test that could change your mind.</p><button class="copy" hidden>Copy prompt</button></div></div>
 </div>
 </section>
 </main>
-<footer class="shell"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="28" height="28">Senior Game Dev</a><a href="https://github.com/Fredasterehub/senior-game-dev/blob/main/LICENSE">MIT License</a><a href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/SKILL.md">Read the skill <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#top">Back to top ↑</a></footer>
+<footer class="shell"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="28" height="28">Senior Game Dev</a><a href="https://github.com/Fredasterehub/senior-game-dev/blob/main/LICENSE">MIT License</a><a href="https://github.com/Fredasterehub/senior-game-dev/blob/main/senior-game-dev/SKILL.md">Read the skill <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#top">Back to top ↑</a><p class="credit">Independent project. Product icons identify compatible tools. Codex © OpenAI · Claude Code © Anthropic · Antigravity © Google · Hermes Agent © Nous Research.</p></footer>
 <div class="sr-only" id="copy-state" role="status"></div>
 </body>
 </html>
